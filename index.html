@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WomenAxis | L'Excellence au Féminin</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CHARTE GRAPHIQUE & VARIABLES */
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c5a059; /* Doré Prestige */
+            --bg-light: #fcfaf7;
+            --white: #ffffff;
+            --text-muted: #666;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: var(--primary);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--primary);
+            margin: 0 20px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover { color: var(--accent); }
+
+        .btn-nav {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 12px 25px;
+            border-radius: 2px;
+            font-size: 0.8rem !important;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80') center/cover;
+            padding-top: 80px;
+        }
+
+        .hero-content { max-width: 800px; opacity: 0; transform: translateY(30px); animation: fadeInUp 1s forwards; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            padding: 0 10%;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: var(--white);
+            padding: 18px 45px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-main:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* ECOSYSTEM SECTION */
+        .ecosystem { padding: 120px 0; background: var(--bg-light); }
+
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 2.8rem; margin-bottom: 15px; }
+        .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 50px 40px;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-bottom: 3px solid var(--accent);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+        }
+
+        .card-icon { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; display: block; }
+        .card h3 { margin-bottom: 10px; font-size: 1.4rem; }
+        .url { font-size: 0.75rem; color: var(--accent); font-weight: 600; text-transform: uppercase; margin-bottom: 20px; display: block; }
+        .card p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 25px; }
+        .card-link { text-decoration: none; color: var(--primary); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--accent); }
+
+        /* VISION SECTION */
+        .vision { padding: 120px 0; }
+        .vision-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .vision-text { flex: 1; min-width: 300px; }
+        .vision-text h2 { font-size: 2.8rem; margin-bottom: 25px; }
+        .vision-list { list-style: none; margin-top: 40px; }
+        .vision-list li { 
+            margin-bottom: 25px; 
+            padding-left: 20px; 
+            border-left: 2px solid var(--accent); 
+        }
+        .vision-list strong { display: block; font-size: 1.1rem; margin-bottom: 5px; }
+
+        /* NEWSLETTER */
+        .newsletter {
+            padding: 100px 0;
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .newsletter h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .subscribe-form { margin-top: 40px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .subscribe-form input {
+            padding: 18px 25px;
+            width: 350px;
+            border: none;
+            outline: none;
+            font-family: inherit;
+        }
+        .subscribe-form button {
+            padding: 18px 40px;
+            background: var(--accent);
+            border: none;
+            color: var(--white);
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .subscribe-form button:hover { background: #b48f4d; }
+
+        /* FOOTER */
+        footer { padding: 60px 0; text-align: center; border-top: 1px solid #eee; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-weight: bold; margin-bottom: 20px; font-size: 1.2rem; }
+        footer p { font-size: 0.8rem; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .subscribe-form input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo">WOMEN<span>AXIS</span></div>
+        <ul class="nav-links">
+            <li><a href="#ecosystem">Écosystème</a></li>
+            <li><a href="#vision">Vision</a></li>
+            <li><a href="#rejoindre" class="btn-nav">Rejoindre</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="subtitle">Le Hub Mondial Féminin</span>
+            <h1>L'Excellence au Féminin</h1>
+            <p>Le pivot stratégique pour inspirer, connecter et accompagner les femmes leaders vers le succès international.</p>
+            <a href="#ecosystem" class="btn-main">Explorer l'écosystème</a>
+        </div>
+    </header>
+
+    <section id="ecosystem" class="ecosystem">
+        <div class="container">
+            <div class="section-header">
+                <h2>L'Écosystème WomenAxis</h2>
+                <p>Une synergie de plateformes expertes pour chaque pilier de votre croissance.</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon">◈</span>
+                    <h3>Media & Inspiration</h3>
+                    <span class="url">lemondefeminin.com</span>
+                    <p>L'actualité, les tendances et les voix qui façonnent le leadership féminin moderne.</p>
+                    <a href="#" class="card-link">Découvrir l'univers</a>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">◈</span>
+                    <h3>Business & Outils</h3>
+                    <span class="url">almoukawila.com</span>
+                    <p>Des ressources concrètes et des outils digitaux de pointe pour accélérer votre entreprise.</p>
+                    <a href="#" class="card-link">Accéder aux outils</a>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">◈</span>
+                    <h3>Communauté</h3>
+                    <span class="url">reseaufeminin.com</span>
+                    <p>Connectez-vous avec un réseau d'influence et brisez votre plafond de verre.</p>
+                    <a href="#" class="card-link">Rejoindre le réseau</a>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">◈</span>
+                    <h3>Premium Elite</h3>
+                    <span class="url">womenentrepreneurs.biz</span>
+                    <p>Le cercle exclusif pour les entrepreneures visant une expansion mondiale stratégique.</p>
+                    <a href="#" class="card-link">Postuler au cercle</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" class="vision">
+        <div class="container">
+            <div class="vision-content">
+                <div class="vision-text">
+                    <span class="subtitle" style="text-align: left;">Notre Mission</span>
+                    <h2>Redéfinir le Leadership</h2>
+                    <p>WomenAxis n'est pas qu'une plateforme, c'est un mouvement. Nous centralisons l'excellence pour propulser les femmes leaders de demain.</p>
+                    
+                    <ul class="vision-list">
+                        <li>
+                            <strong>Impact Mondial</strong>
+                            Briser les frontières géographiques pour créer une sororité économique sans limites.
+                        </li>
+                        <li>
+                            <strong>Excellence Professionnelle</strong>
+                            Fournir des outils de pointe et des formations pour l'entrepreneuriat de haut niveau.
+                        </li>
+                        <li>
+                            <strong>Inspiration Quotidienne</strong>
+                            Mettre en lumière les success stories qui prouvent que tout est possible.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rejoindre" class="newsletter">
+        <div class="container">
+            <h2>Rejoignez le mouvement</h2>
+            <p>Recevez chaque semaine des ressources exclusives et des opportunités business.</p>
+            <form class="subscribe-form" id="contactForm">
+                <input type="email" placeholder="Votre adresse email professionnelle" required>
+                <button type="submit">S'inscrire à l'excellence</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">WOMEN<span>AXIS</span></div>
+            <p>&copy; 2026 WomenAxis. Conçu pour les leaders du monde entier.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Effet de scroll sur la Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.padding = '15px 5%';
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                nav.style.padding = '20px 5%';
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Animation d'apparition des cartes au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(40px)";
+            card.style.transition = "all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1)";
+            observer.observe(card);
+        });
+
+        // Gestion du formulaire
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Bienvenue dans l'écosystème WomenAxis !");
+        });
+    </script>
+
+</body>
+</html>
