@@ -3,585 +3,284 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WomenAxis - Voices of Beauty Summit</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <title>WomenAxis | L'Excellence au Féminin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* --- VARIABLES ET RESET CSS --- */
         :root {
-            /* Palette de couleurs de la maquette */
-            --primary-purple: #4A3AFF; /* Violet vif du header */
-            --accent-gold: #FFC700;   /* Jaune/Or de Media/Jour 2 */
-            --accent-pink: #FF85C0;   /* Rose de Business/Jour 1 */
-            --accent-teal: #00C292;   /* Turquoise de Community */
-            --accent-lilac: #C3B3F9;  /* Lilas clair de Premium */
-            
-            --text-dark: #1A1A1A;
-            --text-muted: #666666;
+            --primary-purple: #4A3AFF;
+            --accent-gold: #FFC700;
+            --accent-pink: #FF85C0;
+            --accent-teal: #00C292;
+            --accent-lilac: #C3B3F9;
             --white: #FFFFFF;
-            --bg-light: #F9FAFB;
-
-            /* Styles communs */
-            --radius-lg: 30px; /* Coins très arrondis de la maquette */
-            --radius-md: 15px;
-            --shadow-card: 0px 10px 30px rgba(0, 0, 0, 0.05);
+            --text-dark: #1A1A1A;
+            --radius-lg: 40px;
+            --radius-md: 20px;
             --transition: all 0.3s ease;
-            --font-family: 'Urbanist', sans-serif;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: var(--font-family);
+            font-family: 'Urbanist', sans-serif;
             background-color: var(--white);
             color: var(--text-dark);
-            line-height: 1.5;
-            overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
-        ul { list-style: none; }
-        img { max-width: 100%; height: auto; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-        /* --- STYLES UTILITAIRES --- */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            border-radius: 50px; /* Boutons pilules */
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-purple {
-            background-color: var(--primary-purple);
-            color: var(--white);
-        }
-        .btn-purple:hover { background-color: #3b2ecc; }
-
-        .btn-outline-purple {
-            background-color: transparent;
-            border: 2px solid var(--primary-purple);
-            color: var(--primary-purple);
-        }
-        .btn-outline-purple:hover {
-            background-color: var(--primary-purple);
-            color: var(--white);
-        }
-
-        /* --- 1. HEADER & NAVIGATION --- */
-        .header {
-            background-color: var(--white);
-            padding: 20px 0;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-        }
-
-        .navbar {
+        /* NAVIGATION */
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 25px 5%;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1000;
         }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary-purple);
-            letter-spacing: -0.5px;
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--primary-purple); letter-spacing: -1px; }
+
+        .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.95rem; }
+
+        .btn-join {
+            background: var(--primary-purple);
+            color: white !important;
+            padding: 12px 25px;
+            border-radius: 50px;
+            transition: var(--transition);
         }
 
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-        }
-
-        .nav-links a {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-dark);
-        }
-        .nav-links a:hover { color: var(--primary-purple); }
-
-        /* --- 2. HERO SECTION (VOICES OF BEAUTY) --- */
-        .hero {
-            padding-top: 120px; /* Espace pour la navbar fixe */
-            padding-bottom: 60px;
-        }
-
+        /* HERO */
+        .hero { padding: 40px 0; }
         .hero-card {
-            background-color: var(--primary-purple);
-            color: var(--white);
+            background: var(--primary-purple);
             border-radius: var(--radius-lg);
-            padding: 60px;
+            padding: 80px 40px;
             text-align: center;
+            color: white;
             position: relative;
             overflow: hidden;
         }
 
-        /* Vagues décoratives blanches (comme sur la maquette) */
-        .hero-card::before, .hero-card::after {
-            content: '';
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            border: 2px solid rgba(255,255,255,0.1);
-            border-radius: 50%;
-        }
-        .hero-card::before { top: -100px; left: -100px; }
-        .hero-card::after { bottom: -100px; right: -100px; }
+        .hero span { text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; opacity: 0.9; }
+        .hero h1 { font-size: 4.5rem; font-weight: 800; margin: 10px 0 20px; line-height: 1; }
+        .hero p { max-width: 600px; margin: 0 auto 40px; font-size: 1.2rem; opacity: 0.8; }
 
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-            line-height: 1.1;
-        }
-
-        .hero-subtitle {
-            font-size: 1.2rem;
-            font-weight: 400;
-            margin-bottom: 30px;
-            opacity: 0.9;
-        }
-
-        /* --- 3. GALERIE PHOTO --- */
-        .gallery {
-            padding: 60px 0;
-        }
-
-        .section-title {
-            font-size: 2.2rem;
+        .btn-explorer {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
             font-weight: 700;
-            text-align: center;
-            margin-bottom: 40px;
+            border: 2px solid white;
+            transition: var(--transition);
         }
+        .btn-explorer:hover { background: white; color: var(--primary-purple); }
 
-        .gallery-grid {
+        /* ECOSYSTEM - 4 BLOCS SUR UNE LIGNE */
+        .ecosystem { padding: 80px 0; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
+
+        .eco-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 20px;
         }
 
-        .gallery-item {
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            height: 300px;
-            box-shadow: var(--shadow-card);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* Important pour que l'image remplisse le cadre */
-            transition: transform 0.5s ease;
-        }
-        .gallery-item:hover img { transform: scale(1.05); }
-
-        /* --- 4. RÉCAPITULATIF JOURS (Cartes Jaune et Rose) --- */
-        .days-recap {
-            padding: 40px 0;
-        }
-
-        .days-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-
-        .day-card {
-            border-radius: var(--radius-lg);
-            padding: 40px;
-            font-weight: 600;
-        }
-
-        .day-card.gold { background-color: var(--accent-gold); color: var(--text-dark); }
-        .day-card.pink { background-color: var(--accent-pink); color: var(--white); }
-
-        .day-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
-        .day-date { font-size: 0.95rem; opacity: 0.8; }
-
-        /* --- 5. ÉCOSYSTÈME (Les 4 blocs sur une ligne) --- */
-        .ecosystem {
-            padding: 80px 0;
-            background-color: var(--bg-light);
-            border-radius: var(--radius-lg);
-            margin-top: 60px;
-        }
-
-        .ecosystem-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr); /* 4 colonnes égales */
-            gap: 20px;
-        }
-
         .eco-card {
-            background-color: var(--white);
+            padding: 40px 25px;
             border-radius: var(--radius-md);
-            padding: 30px;
             text-align: center;
-            box-shadow: var(--shadow-card);
             transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
             display: flex;
             flex-direction: column;
-            justify-content: space-between; /* Aligne le bouton en bas */
-            height: 100%;
-        }
-        .eco-card:hover { transform: translateY(-5px); }
-
-        .eco-url {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-            display: block;
+            justify-content: space-between;
         }
 
-        .eco-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            display: block;
-        }
+        .eco-card:hover { transform: translateY(-10px); }
+        .eco-card .icon { font-size: 2rem; margin-bottom: 15px; display: block; }
+        .eco-card .url { font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; display: block; }
+        .eco-card h3 { font-size: 1.4rem; margin-bottom: 15px; }
+        .eco-card p { font-size: 0.9rem; color: #555; margin-bottom: 20px; }
+        .eco-card a { font-weight: 700; text-decoration: underline; font-size: 0.9rem; }
 
-        .eco-card h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
+        /* Couleurs des blocs */
+        .card-gold { background: var(--accent-gold); }
+        .card-pink { background: var(--accent-pink); color: white; }
+        .card-pink p, .card-pink .url { color: white; opacity: 0.9; }
+        .card-teal { background: var(--accent-teal); color: white; }
+        .card-teal p, .card-teal .url { color: white; opacity: 0.9; }
+        .card-lilac { background: var(--accent-lilac); }
 
-        /* Couleurs spécifiques des titres */
-        .eco-card.gold h3 { color: #b28b00; }
-        .eco-card.pink h3 { color: #cc4585; }
-        .eco-card.teal h3 { color: #008a68; }
-        .eco-card.lilac h3 { color: #6a56b2; }
+        /* MISSION */
+        .mission { padding: 80px 0; background: #F9FAFB; border-radius: var(--radius-lg); margin-bottom: 40px;}
+        .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .mission h2 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; color: var(--primary-purple); }
+        
+        .mission-list { list-style: none; }
+        .mission-list li { margin-bottom: 25px; }
+        .mission-list h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; color: var(--primary-purple); }
 
-        .eco-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            flex-grow: 1; /* Pour que le texte prenne l'espace disponible */
-        }
-
-        .eco-link {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            text-transform: uppercase;
-        }
-        .eco-link:hover { color: var(--primary-purple); }
-
-        /* --- 6. LOGOS SPONSORS (THANK YOU) --- */
-        .sponsors {
-            padding: 80px 0;
-            text-align: center;
-        }
-
-        .sponsors h3 {
-            color: var(--primary-purple);
-            font-weight: 700;
-            margin-bottom: 40px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .logo-bar {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 50px;
-            flex-wrap: wrap;
-        }
-
-        .logo-bar img {
-            height: 35px; /* Hauteur uniforme pour les logos */
-            filter: grayscale(100%); /* Logos en gris comme la maquette */
-            opacity: 0.6;
-            transition: var(--transition);
-        }
-        .logo-bar img:hover { filter: grayscale(0%); opacity: 1; }
-
-        /* --- 7. CONTACT (IN TOUCH) & FOOTER COMPLET --- */
+        /* FOOTER / REJOINDRE */
         .footer-cta {
-            background-color: var(--primary-purple);
-            color: var(--white);
+            background: var(--primary-purple);
             border-radius: var(--radius-lg);
-            padding: 60px;
+            padding: 80px 40px;
+            color: white;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 50px;
+            gap: 40px;
             align-items: center;
-            margin-bottom: 60px;
         }
 
-        .cta-text h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
-
-        .cta-text p {
-            font-size: 1rem;
-            opacity: 0.8;
-            margin-bottom: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 15px;
-            border-radius: var(--radius-md);
+        .footer-cta h2 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; }
+        .subscribe-form { display: flex; gap: 10px; margin-top: 20px; }
+        .subscribe-form input {
+            padding: 18px 25px;
+            border-radius: 50px;
             border: none;
-            background-color: rgba(255,255,255,0.1);
-            color: var(--white);
+            flex: 1;
             font-family: inherit;
         }
-        .form-control::placeholder { color: rgba(255,255,255,0.5); }
-
-        .cta-profile {
-            text-align: right;
-            position: relative;
+        .subscribe-form button {
+            background: var(--accent-teal);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
         }
 
-        .profile-img {
-            width: 250px;
-            height: 250px;
+        .profile-circle {
+            width: 300px;
+            height: 300px;
+            background: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80') center/cover;
             border-radius: 50%;
-            object-fit: cover;
-            border: 10px solid var(--white);
+            border: 10px solid rgba(255,255,255,0.2);
             margin-left: auto;
         }
 
-        /* FOOTER LIENS */
-        .main-footer {
-            padding: 40px 0;
-            border-top: 1px solid #eee;
-        }
+        .copyright { text-align: center; padding: 40px; font-size: 0.9rem; opacity: 0.6; }
 
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.5fr repeat(3, 1fr);
-            gap: 40px;
-        }
-
-        .footer-brand .logo { margin-bottom: 15px; display: block; }
-        .footer-brand p { font-size: 0.9rem; color: var(--text-muted); }
-
-        .footer-col h4 {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            color: var(--primary-purple);
-        }
-
-        .footer-col ul li { margin-bottom: 10px; }
-        .footer-col ul a { font-size: 0.9rem; color: var(--text-muted); }
-        .footer-col ul a:hover { color: var(--primary-purple); }
-
-        /* RESPONSIVE DESIGN (Bases) */
+        /* RESPONSIVE */
         @media (max-width: 992px) {
-            .gallery-grid, .ecosystem-grid { grid-template-columns: repeat(2, 1fr); }
+            .eco-grid { grid-template-columns: repeat(2, 1fr); }
+            .mission-grid, .footer-cta { grid-template-columns: 1fr; text-align: center; }
+            .profile-circle { margin: 0 auto; }
             .hero h1 { font-size: 3rem; }
-            .footer-cta { grid-template-columns: 1fr; text-align: center; }
-            .cta-profile { text-align: center; margin-top: 30px; }
-            .profile-img { margin: 0 auto; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links, .nav-right .btn { display: none; } /* Cache le menu sur mobile */
-            .days-grid { grid-template-columns: 1fr; }
-            .hero-card { padding: 40px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <header class="header">
-        <div class="container">
-            <nav class="navbar">
-                <a href="#" class="logo">WOMENAXIS</a>
-                <div class="nav-right">
-                    <ul class="nav-links">
-                        <li><a href="#ecosystem">Écosystème</a></li>
-                        <li><a href="#">Vision</a></li>
-                        <li><a href="#">Témoignages</a></li>
-                    </ul>
-                    <a href="#" class="btn btn-purple">REJOINDRE LE HUB</a>
-                </div>
-            </nav>
-        </div>
-    </header>
+    <nav>
+        <div class="logo">WOMENAXIS</div>
+        <ul class="nav-links">
+            <li><a href="#">Écosystème</a></li>
+            <li><a href="#">Vision</a></li>
+            <li><a href="#" class="btn-join">Rejoindre</a></li>
+        </ul>
+    </nav>
 
-    <section class="hero">
-        <div class="container">
+    <div class="container">
+        <section class="hero">
             <div class="hero-card">
-                <h1>Voices of Beauty</h1>
-                <p class="hero-subtitle">L'Excellence au Féminin, Summit 2024 Recap</p>
-                <a href="#" class="btn btn-outline-purple">View the agenda</a>
+                <span>Le Hub Mondial Féminin</span>
+                <h1>L'Excellence au Féminin</h1>
+                <p>Le pivot stratégique pour inspirer, connecter et accompagner les femmes leaders vers le succès international.</p>
+                <a href="#" class="btn-explorer">Explorer l'écosystème</a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="gallery">
-        <div class="container">
-            <h2 class="section-title">Photo Gallery</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item"><img src="https://via.placeholder.com/300x400/FF85C0/FFFFFF?text=Speaker+1" alt="Speaker 1"></div>
-                <div class="gallery-item"><img src="https://via.placeholder.com/300x400/4A3AFF/FFFFFF?text=Speaker+2" alt="Speaker 2"></div>
-                <div class="gallery-item"><img src="https://via.placeholder.com/300x400/FFC700/000000?text=Speaker+3" alt="Speaker 3"></div>
-                <div class="gallery-item"><img src="https://via.placeholder.com/300x400/00C292/FFFFFF?text=Networking" alt="Networking"></div>
+        <section class="ecosystem">
+            <div class="section-header">
+                <h2>L'Écosystème WomenAxis</h2>
+                <p>Une synergie de plateformes expertes pour chaque pilier de votre croissance.</p>
             </div>
-        </div>
-    </section>
-
-    <section class="days-recap">
-        <div class="container">
-            <div class="days-grid">
-                <div class="day-card gold">
-                    <p class="day-title">Jour Deux: Sommet de la Beauté</p>
-                    <p class="day-date">March 28th, 2024</p>
+            <div class="eco-grid">
+                <div class="eco-card card-gold">
+                    <span class="url">lemondefeminin.com</span>
+                    <span class="icon">◈</span>
+                    <h3>Media & Inspiration</h3>
+                    <p>L'actualité, les tendances et les voix qui façonnent le leadership féminin moderne.</p>
+                    <a href="#">Découvrir l'univers</a>
                 </div>
-                <div class="day-card pink">
-                    <p class="day-title">Jour Un: Bootcamp Retail</p>
-                    <p class="day-date">March 27th, 2024</p>
+                <div class="eco-card card-pink">
+                    <span class="url">almoukawila.com</span>
+                    <span class="icon">◈</span>
+                    <h3>Business & Outils</h3>
+                    <p>Des ressources concrètes et des outils digitaux de pointe pour accélérer votre entreprise.</p>
+                    <a href="#">Accéder aux outils</a>
+                </div>
+                <div class="eco-card card-teal">
+                    <span class="url">reseaufeminin.com</span>
+                    <span class="icon">◈</span>
+                    <h3>Communauté</h3>
+                    <p>Connectez-vous avec un réseau d'influence et brisez votre plafond de verre.</p>
+                    <a href="#">Rejoindre le réseau</a>
+                </div>
+                <div class="eco-card card-lilac">
+                    <span class="url">womenentrepreneurs.biz</span>
+                    <span class="icon">◈</span>
+                    <h3>Premium Elite</h3>
+                    <p>Le cercle exclusif pour les entrepreneures visant une expansion mondiale stratégique.</p>
+                    <a href="#">Postuler au cercle</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="ecosystem" class="ecosystem">
-        <div class="container">
-            <h2 class="section-title">Notre Écosystème</h2>
-            <div class="ecosystem-grid">
-                
-                <div class="eco-card gold">
-                    <span class="eco-url">lemondefeminin.com</span>
-                    <span class="eco-icon">📖</span>
-                    <h3>Media</h3>
-                    <p>L'actualité, les tendances et les voix qui façonnent le leadership féminin.</p>
-                    <a href="#" class="eco-link">Découvrir</a>
+        <section class="mission">
+            <div class="container">
+                <div class="mission-grid">
+                    <div>
+                        <span>Notre Mission</span>
+                        <h2>Redéfinir le Leadership</h2>
+                        <p>WomenAxis n'est pas qu'une plateforme, c'est un mouvement. Nous centralisons l'excellence pour propulser les femmes leaders de demain.</p>
+                    </div>
+                    <ul class="mission-list">
+                        <li>
+                            <h4>Impact Mondial</h4>
+                            <p>Briser les frontières géographiques pour créer une sororité économique sans limites.</p>
+                        </li>
+                        <li>
+                            <h4>Excellence Professionnelle</h4>
+                            <p>Fournir des outils de pointe et des formations pour l'entrepreneuriat de haut niveau.</p>
+                        </li>
+                        <li>
+                            <h4>Inspiration Quotidienne</h4>
+                            <p>Mettre en lumière les success stories qui prouvent que tout est possible.</p>
+                        </li>
+                    </ul>
                 </div>
-
-                <div class="eco-card pink">
-                    <span class="eco-url">almoukawila.com</span>
-                    <span class="eco-icon">💼</span>
-                    <h3>Business</h3>
-                    <p>Des ressources concrètes et des outils digitaux pour accélérer votre entreprise.</p>
-                    <a href="#" class="eco-link">Découvrir</a>
-                </div>
-
-                <div class="eco-card teal">
-                    <span class="eco-url">reseaufeminin.com</span>
-                    <span class="eco-icon">🤝</span>
-                    <h3>Community</h3>
-                    <p>Connectez-vous avec des femmes d'influence et élargissez vos horizons.</p>
-                    <a href="#" class="eco-link">Découvrir</a>
-                </div>
-
-                <div class="eco-card lilac">
-                    <span class="eco-url">womenentrepreneurs.biz</span>
-                    <span class="eco-icon">🌐</span>
-                    <h3>Premium</h3>
-                    <p>Le cercle exclusif pour les entrepreneures visant l'expansion mondiale.</p>
-                    <a href="#" class="eco-link">Découvrir</a>
-                </div>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="sponsors">
-        <div class="container">
-            <h3>THANK YOU TO OUR SPONSORS</h3>
-            <div class="logo-bar">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/JPMorgan_Chase_Logo_2008.svg/320px-JPMorgan_Chase_Logo_2008.svg.png" alt="JPMorgan">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/JCPenney_Logo.svg/320px-JCPenney_Logo.svg.png" alt="JCPenney">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Sephora_logo.svg/320px-Sephora_logo.svg.png" alt="Sephora">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Ulta_Beauty_logo.svg/320px-Ulta_Beauty_logo.svg.png" alt="Ulta Beauty">
-            </div>
-        </div>
-    </section>
-
-    <footer class="container">
-        <div class="footer-cta">
-            <div class="cta-text">
-                <h2>Get In Touch</h2>
-                <p>Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Mauris blandit aliquet elit, eget tincidunt.</p>
-                <form>
-                    <div class="form-group"><input type="text" class="form-control" placeholder="Vos intérêts"></div>
-                    <div class="form-group"><input type="email" class="form-control" placeholder="Votre email professionnel"></div>
-                    <button type="submit" class="btn btn-purple">SUBMIT</button>
+        <section class="footer-cta">
+            <div>
+                <h2>Rejoignez le mouvement</h2>
+                <p>Recevez chaque semaine des ressources exclusives et des opportunités business.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Votre email professionnel">
+                    <button type="submit">S'inscrire à l'excellence</button>
                 </form>
             </div>
-            <div class="cta-profile">
-                <img src="https://via.placeholder.com/250x250/00C292/FFFFFF?text=Votre+Photo" alt="Profile" class="profile-img">
-            </div>
-        </div>
+            <div class="profile-circle"></div>
+        </section>
 
-        <div class="main-footer">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="logo">WOMENAXIS</a>
-                    <p>Propulser le leadership féminin vers de nouveaux sommets.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Socials</h4>
-                    <ul>
-                        <li><a href="#">LinkedIn</a></li>
-                        <li><a href="#">Instagram</a></li>
-                        <li><a href="#">TikTok</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Discover</h4>
-                    <ul>
-                        <li><a href="#">BeautyPoint</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>About</h4>
-                    <ul>
-                        <li><a href="#">Terms & Conditions</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
+        <footer class="copyright">
+            <div class="logo" style="margin-bottom: 10px;">WOMENAXIS</div>
+            <p>© 2026 WomenAxis. Conçu pour les leaders du monde entier.</p>
+        </footer>
+    </div>
 
-    <script>
-        // JS Minimal pour la soumission du formulaire
-        document.querySelector('.footer-cta form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert("Merci ! Votre demande a été envoyée.");
-        });
-    </script>
 </body>
 </html>
